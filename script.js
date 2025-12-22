@@ -79,8 +79,13 @@ function saveTodos() {
 }
 
 function loadTodos() {
-    const todos = JSON.parse(localStorage.getItem('todos')) || [];
-    todos.forEach(todo => {
-        createTodoElement(todo.text, todo.completed);
-    });
+    try {
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        todos.forEach(todo => {
+            createTodoElement(todo.text, todo.completed);
+        });
+    } catch (error) {
+        console.error('Error loading todos from localStorage:', error);
+        localStorage.removeItem('todos');
+    }
 }
