@@ -2,6 +2,9 @@ const todoInput = document.getElementById('todoInput');
 const addBtn = document.getElementById('addBtn');
 const todoList = document.getElementById('todoList');
 
+// Load todos from localStorage on page load
+document.addEventListener('DOMContentLoaded', loadTodos);
+
 // Add todo on button click
 addBtn.addEventListener('click', addTodo);
 
@@ -20,6 +23,18 @@ function addTodo() {
         return;
     }
     
+    // Create todo item
+    createTodoElement(todoText, false);
+    
+    // Save to localStorage
+    saveTodos();
+    
+    // Clear input
+    todoInput.value = '';
+    todoInput.focus();
+}
+
+function createTodoElement(text, completed) {
     // Create list item
     const li = document.createElement('li');
     li.className = 'todo-item';
@@ -27,11 +42,15 @@ function addTodo() {
     // Create text span
     const span = document.createElement('span');
     span.className = 'todo-text';
-    span.textContent = todoText;
+    if (completed) {
+        span.classList.add('completed');
+    }
+    span.textContent = text;
     
     // Toggle completed on click
     span.addEventListener('click', () => {
         span.classList.toggle('completed');
+        saveTodos();
     });
     
     // Create delete button
@@ -40,14 +59,28 @@ function addTodo() {
     deleteBtn.textContent = 'Delete';
     deleteBtn.addEventListener('click', () => {
         li.remove();
+        saveTodos();
     });
     
     // Append elements
     li.appendChild(span);
     li.appendChild(deleteBtn);
     todoList.appendChild(li);
-    
-    // Clear input
-    todoInput.value = '';
-    todoInput.focus();
+}
+
+function saveTodos() {
+    const todos = [];
+    document.querySelectorAll('.todo-item').forEach(item => {
+        const text = item.querySelector('.todo-text').textContent;
+        const completed = item.querySelector('.todo-text').classList.contains('completed');
+        todos.push({ text, completed });
+    });
+    localStorage.setItem('todos', JSON.stringify(todos));
+}
+
+function loadTodos() {
+    const todos = JSON.parse(localStorage.getItem('todos')) || [];
+    todos.forEach(todo => {
+        createTodoElement(todo.text, todo.completed);
+    });
 }
