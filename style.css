@@ -4,29 +4,103 @@
     box-sizing: border-box;
 }
 
+:root {
+    --bg-gradient-start: #1a1a2e;
+    --bg-gradient-end: #16213e;
+    --container-bg: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #b0b0b0;
+    --input-bg: #1a1a2e;
+    --input-border: #2a2a3e;
+    --input-focus: #667eea;
+    --todo-item-bg: #1a1a2e;
+    --button-primary: #667eea;
+    --button-hover: #5568d3;
+    --delete-btn: #ff4757;
+    --delete-hover: #ee5a6f;
+}
+
+body.light-theme {
+    --bg-gradient-start: #667eea;
+    --bg-gradient-end: #764ba2;
+    --container-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #999999;
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+    --input-focus: #667eea;
+    --todo-item-bg: #f8f9fa;
+    --button-primary: #667eea;
+    --button-hover: #5568d3;
+    --delete-btn: #ff4757;
+    --delete-hover: #ee5a6f;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--container-bg);
+    border: 2px solid var(--input-border);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle .sun {
+    display: none;
+}
+
+.theme-toggle .moon {
+    display: block;
+}
+
+body.light-theme .theme-toggle .sun {
+    display: block;
+}
+
+body.light-theme .theme-toggle .moon {
+    display: none;
 }
 
 .container {
-    background: white;
+    background: var(--container-bg);
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     width: 100%;
     max-width: 500px;
+    transition: background 0.5s ease;
 }
 
 h1 {
-    color: #333;
+    color: var(--text-primary);
     text-align: center;
     margin-bottom: 25px;
+    transition: color 0.5s ease;
 }
 
 .input-container {
@@ -38,30 +112,32 @@ h1 {
 #todoInput {
     flex: 1;
     padding: 12px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--input-border);
     border-radius: 8px;
     font-size: 16px;
     outline: none;
-    transition: border-color 0.3s;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    transition: all 0.5s ease;
 }
 
 #todoInput:focus {
-    border-color: #667eea;
+    border-color: var(--input-focus);
 }
 
 #addBtn {
     padding: 12px 24px;
-    background: #667eea;
+    background: var(--button-primary);
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 16px;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.5s ease;
 }
 
 #addBtn:hover {
-    background: #5568d3;
+    background: var(--button-hover);
 }
 
 #todoList {
@@ -69,7 +145,7 @@ h1 {
 }
 
 .todo-item {
-    background: #f8f9fa;
+    background: var(--todo-item-bg);
     padding: 15px;
     margin-bottom: 10px;
     border-radius: 8px;
@@ -77,6 +153,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
     animation: slideIn 0.3s ease;
+    transition: background 0.5s ease;
 }
 
 @keyframes slideIn {
@@ -92,29 +169,29 @@ h1 {
 
 .todo-text {
     flex: 1;
-    color: #333;
+    color: var(--text-primary);
     font-size: 16px;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.5s ease;
 }
 
 .todo-text.completed {
     text-decoration: line-through;
-    color: #999;
+    color: var(--text-secondary);
     opacity: 0.6;
 }
 
 .delete-btn {
-    background: #ff4757;
+    background: var(--delete-btn);
     color: white;
     border: none;
     padding: 8px 16px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
-    transition: background 0.3s;
+    transition: all 0.5s ease;
 }
 
 .delete-btn:hover {
-    background: #ee5a6f;
+    background: var(--delete-hover);
 }
