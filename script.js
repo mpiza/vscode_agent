@@ -71,8 +71,9 @@ function createTodoElement(text, completed) {
 function saveTodos() {
     const todos = [];
     document.querySelectorAll('.todo-item').forEach(item => {
-        const text = item.querySelector('.todo-text').textContent;
-        const completed = item.querySelector('.todo-text').classList.contains('completed');
+        const textElement = item.querySelector('.todo-text');
+        const text = textElement.textContent;
+        const completed = textElement.classList.contains('completed');
         todos.push({ text, completed });
     });
     localStorage.setItem('todos', JSON.stringify(todos));
@@ -80,7 +81,8 @@ function saveTodos() {
 
 function loadTodos() {
     try {
-        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const storedTodos = localStorage.getItem('todos');
+        const todos = storedTodos ? JSON.parse(storedTodos) : [];
         todos.forEach(todo => {
             createTodoElement(todo.text, todo.completed);
         });
