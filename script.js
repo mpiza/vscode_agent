@@ -38,6 +38,9 @@ themeToggle.addEventListener('click', () => {
     localStorage.setItem('theme', currentTheme);
 });
 
+// Load todos from localStorage on page load
+document.addEventListener('DOMContentLoaded', loadTodos);
+
 // Add todo on button click
 addBtn.addEventListener('click', addTodo);
 
