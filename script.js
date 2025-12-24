@@ -1,6 +1,42 @@
 const todoInput = document.getElementById('todoInput');
 const addBtn = document.getElementById('addBtn');
 const todoList = document.getElementById('todoList');
+const themeToggle = document.getElementById('themeToggle');
+
+// Load saved theme preference or use dark as default
+const savedTheme = localStorage.getItem('theme') || 'dark';
+if (savedTheme === 'light') {
+    document.body.classList.remove('dark-theme');
+    document.body.classList.add('light-theme');
+}
+
+// Load todos from localStorage
+function loadTodos() {
+    const todos = JSON.parse(localStorage.getItem('todos')) || [];
+    todos.forEach(todo => {
+        createTodoElement(todo.text, todo.completed);
+    });
+}
+
+// Save todos to localStorage
+function saveTodos() {
+    const todos = [];
+    document.querySelectorAll('.todo-item').forEach(item => {
+        const text = item.querySelector('.todo-text').textContent;
+        const completed = item.querySelector('.todo-text').classList.contains('completed');
+        todos.push({ text, completed });
+    });
+    localStorage.setItem('todos', JSON.stringify(todos));
+}
+
+// Theme toggle functionality
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    document.body.classList.toggle('dark-theme');
+    
+    const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+    localStorage.setItem('theme', currentTheme);
+});
 
 // Load todos from localStorage on page load
 document.addEventListener('DOMContentLoaded', loadTodos);
@@ -15,26 +51,7 @@ todoInput.addEventListener('keypress', (e) => {
     }
 });
 
-function addTodo() {
-    const todoText = todoInput.value.trim();
-    
-    if (todoText === '') {
-        alert('Please enter a task!');
-        return;
-    }
-    
-    // Create todo item
-    createTodoElement(todoText, false);
-    
-    // Save to localStorage
-    saveTodos();
-    
-    // Clear input
-    todoInput.value = '';
-    todoInput.focus();
-}
-
-function createTodoElement(text, completed) {
+function createTodoElement(todoText, completed = false) {
     // Create list item
     const li = document.createElement('li');
     li.className = 'todo-item';
@@ -45,7 +62,7 @@ function createTodoElement(text, completed) {
     if (completed) {
         span.classList.add('completed');
     }
-    span.textContent = text;
+    span.textContent = todoText;
     
     // Toggle completed on click
     span.addEventListener('click', () => {
@@ -68,26 +85,21 @@ function createTodoElement(text, completed) {
     todoList.appendChild(li);
 }
 
-function saveTodos() {
-    const todos = [];
-    document.querySelectorAll('.todo-item').forEach(item => {
-        const textElement = item.querySelector('.todo-text');
-        const text = textElement.textContent;
-        const completed = textElement.classList.contains('completed');
-        todos.push({ text, completed });
-    });
-    localStorage.setItem('todos', JSON.stringify(todos));
+function addTodo() {
+    const todoText = todoInput.value.trim();
+    
+    if (todoText === '') {
+        alert('Please enter a task!');
+        return;
+    }
+    
+    createTodoElement(todoText);
+    saveTodos();
+    
+    // Clear input
+    todoInput.value = '';
+    todoInput.focus();
 }
 
-function loadTodos() {
-    try {
-        const storedTodos = localStorage.getItem('todos');
-        const todos = storedTodos ? JSON.parse(storedTodos) : [];
-        todos.forEach(todo => {
-            createTodoElement(todo.text, todo.completed);
-        });
-    } catch (error) {
-        console.error('Error loading todos from localStorage:', error);
-        localStorage.removeItem('todos');
-    }
-}
+// Load todos on page load
+loadTodos();
