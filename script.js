@@ -10,6 +10,25 @@ if (savedTheme === 'light') {
     document.body.classList.add('light-theme');
 }
 
+// Load todos from localStorage
+function loadTodos() {
+    const todos = JSON.parse(localStorage.getItem('todos')) || [];
+    todos.forEach(todo => {
+        createTodoElement(todo.text, todo.completed);
+    });
+}
+
+// Save todos to localStorage
+function saveTodos() {
+    const todos = [];
+    document.querySelectorAll('.todo-item').forEach(item => {
+        const text = item.querySelector('.todo-text').textContent;
+        const completed = item.querySelector('.todo-text').classList.contains('completed');
+        todos.push({ text, completed });
+    });
+    localStorage.setItem('todos', JSON.stringify(todos));
+}
+
 // Theme toggle functionality
 themeToggle.addEventListener('click', () => {
     document.body.classList.toggle('light-theme');
@@ -29,14 +48,7 @@ todoInput.addEventListener('keypress', (e) => {
     }
 });
 
-function addTodo() {
-    const todoText = todoInput.value.trim();
-    
-    if (todoText === '') {
-        alert('Please enter a task!');
-        return;
-    }
-    
+function createTodoElement(todoText, completed = false) {
     // Create list item
     const li = document.createElement('li');
     li.className = 'todo-item';
@@ -44,11 +56,15 @@ function addTodo() {
     // Create text span
     const span = document.createElement('span');
     span.className = 'todo-text';
+    if (completed) {
+        span.classList.add('completed');
+    }
     span.textContent = todoText;
     
     // Toggle completed on click
     span.addEventListener('click', () => {
         span.classList.toggle('completed');
+        saveTodos();
     });
     
     // Create delete button
@@ -57,14 +73,30 @@ function addTodo() {
     deleteBtn.textContent = 'Delete';
     deleteBtn.addEventListener('click', () => {
         li.remove();
+        saveTodos();
     });
     
     // Append elements
     li.appendChild(span);
     li.appendChild(deleteBtn);
     todoList.appendChild(li);
+}
+
+function addTodo() {
+    const todoText = todoInput.value.trim();
+    
+    if (todoText === '') {
+        alert('Please enter a task!');
+        return;
+    }
+    
+    createTodoElement(todoText);
+    saveTodos();
     
     // Clear input
     todoInput.value = '';
     todoInput.focus();
 }
+
+// Load todos on page load
+loadTodos();
